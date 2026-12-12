@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://cc3cat1r5ryyf"]
+
+[ext_resource type="Script" uid="uid://fiaeukjyriyd" path="res://Skill.gd" id="1_28v2w"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_28v2w"]
+
+[resource]
+script = ExtResource("1_28v2w")
+id = "\"skill_erxiangfo\""
+name = "“二向箔”"
+icon = SubResource("CompressedTexture2D_28v2w")
+description = "\"将空间二维化，穿过缝隙\""
+cooldown = 5.0
+metadata/_custom_type_script = "uid://fiaeukjyriyd"
