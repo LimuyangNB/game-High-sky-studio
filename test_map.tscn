@@ -1,0 +1,244 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dsp7ggyfem7qi" path="res://player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://duycmw4ibsls1" path="res://enemy.tscn" id="2_enemy"]
+[ext_resource type="Script" path="res://SupplyStation.gd" id="3_supply"]
+
+[sub_resource type="Environment" id="Env_main"]
+background_mode = 1
+background_color = Color(0.028, 0.042, 0.065, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.38, 0.48, 0.58, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.15, 0.18, 0.22, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.22, 0.27, 0.34, 1)
+metallic = 0.15
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="Mat_fence"]
+albedo_color = Color(0.38, 0.44, 0.5, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_cyan"]
+albedo_color = Color(0.15, 0.75, 0.9, 1)
+emission_enabled = true
+emission = Color(0.15, 0.75, 0.9, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_station"]
+albedo_color = Color(0.08, 0.28, 0.34, 1)
+emission_enabled = true
+emission = Color(0.1, 0.55, 0.65, 1)
+emission_energy_multiplier = 1.1
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(40, 0.5, 40)
+
+[sub_resource type="BoxMesh" id="Mesh_ground"]
+material = SubResource("Mat_ground")
+size = Vector3(40, 0.5, 40)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_side"]
+size = Vector3(0.3, 3, 8)
+
+[sub_resource type="BoxMesh" id="Mesh_wall_side"]
+material = SubResource("Mat_wall")
+size = Vector3(0.3, 3, 8)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_back"]
+size = Vector3(8.6, 3, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh_wall_back"]
+material = SubResource("Mat_wall")
+size = Vector3(8.6, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape_fence"]
+size = Vector3(8, 2, 0.15)
+
+[sub_resource type="BoxMesh" id="Mesh_fence_bar"]
+material = SubResource("Mat_fence")
+size = Vector3(0.07, 2, 0.07)
+
+[sub_resource type="BoxMesh" id="Mesh_fence_rail"]
+material = SubResource("Mat_cyan")
+size = Vector3(8, 0.08, 0.1)
+
+[sub_resource type="BoxShape3D" id="Shape_pillar"]
+size = Vector3(1, 3, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_pillar"]
+material = SubResource("Mat_wall")
+size = Vector3(1, 3, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_station"]
+size = Vector3(0.8, 1.1, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_station"]
+material = SubResource("Mat_station")
+size = Vector3(0.8, 1.1, 0.8)
+
+[node name="TestMap" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.422618, 0.906308, 0, -0.906308, 0.422618, 0, 8, 0)
+light_energy = 1.35
+shadow_enabled = true
+
+[node name="FenceGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -4.0)
+light_color = Color(0.2, 0.8, 1, 1)
+light_energy = 3.0
+omni_range = 9.0
+
+[node name="StationGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.9, 5.0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.0
+omni_range = 5.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("Shape_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("Mesh_ground")
+
+[node name="RoomWallLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 1.5, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomWallLeft"]
+shape = SubResource("Shape_wall_side")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RoomWallLeft"]
+mesh = SubResource("Mesh_wall_side")
+
+[node name="RoomWallRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.15, 1.5, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomWallRight"]
+shape = SubResource("Shape_wall_side")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RoomWallRight"]
+mesh = SubResource("Mesh_wall_side")
+
+[node name="RoomWallBack" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -10.15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomWallBack"]
+shape = SubResource("Shape_wall_back")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RoomWallBack"]
+mesh = SubResource("Mesh_wall_back")
+
+[node name="Fence" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence"]
+shape = SubResource("Shape_fence")
+
+[node name="Bar1" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 0)
+mesh = SubResource("Mesh_fence_bar")
+
+[node name="Bar2" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 0, 0)
+mesh = SubResource("Mesh_fence_bar")
+
+[node name="Bar3" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 0)
+mesh = SubResource("Mesh_fence_bar")
+
+[node name="Bar4" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 0)
+mesh = SubResource("Mesh_fence_bar")
+
+[node name="Bar5" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_fence_bar")
+
+[node name="Bar6" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 0)
+mesh = SubResource("Mesh_fence_bar")
+
+[node name="Bar7" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 0)
+mesh = SubResource("Mesh_fence_bar")
+
+[node name="Bar8" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0, 0)
+mesh = SubResource("Mesh_fence_bar")
+
+[node name="Bar9" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 0)
+mesh = SubResource("Mesh_fence_bar")
+
+[node name="RailTop" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("Mesh_fence_rail")
+
+[node name="RailBottom" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+mesh = SubResource("Mesh_fence_rail")
+
+[node name="FenceLabel" type="Label3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+pixel_size = 0.006
+billboard = 1
+modulate = Color(0.6, 0.95, 1, 1)
+text = "R：二向箔 → 2D 穿过栅栏"
+font_size = 44
+
+[node name="PillarLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.5, 2.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PillarLeft"]
+shape = SubResource("Shape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PillarLeft"]
+mesh = SubResource("Mesh_pillar")
+
+[node name="PillarRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.5, 2.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PillarRight"]
+shape = SubResource("Shape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PillarRight"]
+mesh = SubResource("Mesh_pillar")
+
+[node name="SupplyStation" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.55, 5)
+script = ExtResource("3_supply")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SupplyStation"]
+shape = SubResource("Shape_station")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SupplyStation"]
+mesh = SubResource("Mesh_station")
+
+[node name="Label" type="Label3D" parent="SupplyStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+pixel_size = 0.006
+billboard = 1
+modulate = Color(1, 0.78, 0.45, 1)
+text = "F：补充生命"
+font_size = 40
+
+[node name="Enemy" parent="." instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7.5)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 8)

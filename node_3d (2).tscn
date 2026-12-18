@@ -2,10 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bugpo1r51lab0" path="res://demo1.glb" id="1_6lse3"]
 [ext_resource type="PackedScene" uid="uid://dsp7ggyfem7qi" path="res://player.tscn" id="2_a0tk4"]
-[ext_resource type="PackedScene" uid="uid://cydi61l7x6amm" path="res://UI.tscn" id="3_6lse3"]
 
 [sub_resource type="Environment" id="Environment_a202f"]
-ssao_enabled = true
 
 [node name="world" type="Node3D" unique_id=2071638800]
 
@@ -19,7 +17,7 @@ transform = Transform3D(1, 0, 0, 0, 0.29001746, 0.95702136, 0, -0.95702136, 0.29
 transform = Transform3D(0.98735857, -0.087985836, -0.1318394, 0.15169056, 0.2833019, 0.9469583, -0.04596857, -0.95498616, 0.2930671, 0, 1.2620361, 0.44443715)
 
 [node name="玩家1" parent="." unique_id=238147147 instance=ExtResource("2_a0tk4")]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 1.6439655, -3.673486, 1.1986554)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6439655, 1.5, 1.1986554)
 
 [node name="白色测试实体地板1" parent="." unique_id=1735641887 instance=ExtResource("1_6lse3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23119771, 0.43974984, -0.1899128)
@@ -43,5 +41,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1312728, 0.23587656, 0.225
 
 [node name="demo4" parent="." unique_id=53406505 instance=ExtResource("1_6lse3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.168841, 0.41645813, -0.2305932)
-
-[node name="ui" parent="." unique_id=1633040772 instance=ExtResource("3_6lse3")]

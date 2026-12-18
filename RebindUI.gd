@@ -94,7 +94,9 @@ func get_action_key_text(action: String) -> String:
 	var events = InputMap.action_get_events(action)
 	for event in events:
 		if event is InputEventKey:
-			return OS.get_keycode_string(event.keycode)
+			var code: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+			if code != 0:
+				return OS.get_keycode_string(code)
 	return "未绑定"
 
 # ============================================================
@@ -126,10 +128,15 @@ func _input(event: InputEvent):
 		if btn == null:
 			return
 		
+		var code: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+		if code == 0:
+			return
 		InputMap.action_erase_events(action)
-		InputMap.action_add_event(action, event)
+		var key_event := InputEventKey.new()
+		key_event.physical_keycode = code
+		InputMap.action_add_event(action, key_event)
 		
-		btn.text = OS.get_keycode_string(event.keycode)
+		btn.text = OS.get_keycode_string(code)
 		waiting_for_action = ""
 		save_bindings()
 
@@ -141,7 +148,9 @@ func save_bindings():
 		var keycodes: Array = []
 		for ev in events:
 			if ev is InputEventKey:
-				keycodes.append(ev.keycode)
+				var code: int = ev.physical_keycode if ev.physical_keycode != 0 else ev.keycode
+				if code != 0:
+					keycodes.append(code)
 		config.set_value("bindings", action, keycodes)
 	config.save("user://keybindings.cfg")
 	print("✅ 按键配置已保存")
@@ -158,7 +167,7 @@ func load_bindings():
 		InputMap.action_erase_events(action)
 		for keycode in keycodes:
 			var ev = InputEventKey.new()
-			ev.keycode = keycode
+			ev.physical_keycode = int(keycode)
 			InputMap.action_add_event(action, ev)
 	print("✅ 按键配置已加载")
 
@@ -180,14 +189,14 @@ func reset_to_default():
 		"move_right": [KEY_D],
 		"jump": [KEY_SPACE],
 		"tab": [KEY_TAB],
-		"flashlight": [KEY_F],
+		"flashlight": [KEY_L],
 	}
 	for action in ACTIONS:
 		var keys = defaults.get(action, [])
 		InputMap.action_erase_events(action)
 		for keycode in keys:
 			var ev = InputEventKey.new()
-			ev.keycode = keycode
+			ev.physical_keycode = keycode
 			InputMap.action_add_event(action, ev)
 
 # ============================================================
@@ -198,6 +207,7 @@ func _on_close_pressed():
 		var btn = button_map.get(action)
 		if btn:
 			btn.text = get_action_key_text(action)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 # ============================================================
 func open():

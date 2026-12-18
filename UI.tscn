@@ -1,487 +1,367 @@
 [gd_scene format=3 uid="uid://cydi61l7x6amm"]
 
-[ext_resource type="Texture2D" uid="uid://b2f4mr1j0qv2b" path="res://无标题.png" id="1_b3bc3"]
-[ext_resource type="Script" uid="uid://d4ggq1i3t2te2" path="res://sprite_2d.gd" id="2_3b2b5"]
-[ext_resource type="Script" uid="uid://b07cmd6v36g44" path="res://Slot.gd" id="3_0mc3e"]
-[ext_resource type="Script" uid="uid://b4oyoho1d80t4" path="res://esc菜单.gd" id="3_g6l6n"]
-[ext_resource type="Script" uid="uid://oaeo5c7bfbln" path="res://SkillIcon.gd" id="4_2n5f6"]
-[ext_resource type="Script" uid="uid://0ay00mq7q5wq" path="res://RebindUI.gd" id="4_qui0h"]
-[ext_resource type="Script" uid="uid://d3go5oe2g4ync" path="res://Backpack.gd" id="5_vrfts"]
-[ext_resource type="Script" uid="uid://fiaeukjyriyd" path="res://Skill.gd" id="8_i1vam"]
-[ext_resource type="Resource" uid="uid://cc3cat1r5ryyf" path="res://skill_list.tres" id="9_q77pa"]
+[ext_resource type="Script" path="res://Hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://b07cmd6v36g44" path="res://Slot.gd" id="2_slot"]
+[ext_resource type="Script" uid="uid://b4oyoho1d80t4" path="res://esc菜单.gd" id="3_esc"]
+[ext_resource type="Script" uid="uid://0ay00mq7q5wq" path="res://RebindUI.gd" id="4_rebind"]
+[ext_resource type="Script" uid="uid://d3go5oe2g4ync" path="res://Backpack.gd" id="5_backpack"]
+[ext_resource type="Script" uid="uid://fiaeukjyriyd" path="res://Skill.gd" id="6_skill_script"]
+[ext_resource type="Resource" uid="uid://cc3cat1r5ryyf" path="res://skill_list.tres" id="7_erxiang"]
+[ext_resource type="Resource" uid="uid://c7n3wq9x2m4pa" path="res://chongfeng.tres" id="8_chongfeng"]
 
-[node name="ui" type="CanvasLayer" unique_id=1633040772]
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.035, 0.055, 0.08, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16, 0.55, 0.68, 0.65)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
-[node name="维度指示器" type="Panel" parent="." unique_id=1233618056]
-anchors_preset = -1
-anchor_right = 0.134
-offset_left = 30.0
-offset_top = 725.0
-offset_right = 69.99999
-offset_bottom = 765.0
-metadata/_edit_use_anchors_ = true
+[sub_resource type="StyleBoxFlat" id="Style_bar_bg"]
+bg_color = Color(0.02, 0.035, 0.05, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16, 0.55, 0.68, 0.55)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
-[node name="模式文本" type="Label" parent="维度指示器" unique_id=2122674248]
+[sub_resource type="StyleBoxFlat" id="Style_bar_fill"]
+bg_color = Color(0.18, 0.72, 0.9, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="ui" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="维度指示器" type="Panel" parent="."]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 324.0
+offset_bottom = 68.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="模式文本" type="Label" parent="维度指示器"]
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 2.2670002
-anchor_bottom = 0.6
-offset_left = 27.0
-offset_top = 8.0
-offset_right = 27.994476
-offset_bottom = 16.0
-text = "切换模式：3D模式（现在）"
-
-[node name="生命值条" type="ProgressBar" parent="." unique_id=950318323]
-offset_left = 271.0
-offset_top = 786.99994
-offset_right = 421.40332
-offset_bottom = 813.99994
-scale = Vector2(1.8887722, 2.1524067)
-value = 100.0
-
-[node name="Label" type="Label" parent="生命值条" unique_id=1877895996]
-layout_mode = 0
-offset_left = -127.596115
-offset_top = 1.8584126
-offset_right = -8.596115
-offset_bottom = 24.858412
-text = "🛑  玩家生命值: "
-
-[node name="Node2D" type="Node2D" parent="生命值条/Label" unique_id=1796544713]
-
-[node name="快捷栏" type="HBoxContainer" parent="." unique_id=286077151]
-custom_minimum_size = Vector2(0, 35)
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 81.0
-offset_top = -131.0
-offset_right = 272.0
-offset_bottom = -96.0
-grow_vertical = 2
-rotation = 1.5707964
-scale = Vector2(1.5512415, 1.5387285)
-size_flags_vertical = 8
-alignment = 1
-
-[node name="Sprite2D" type="Sprite2D" parent="快捷栏" unique_id=882129886]
-position = Vector2(17.37, 18.064)
-rotation = -1.5707964
-scale = Vector2(0.2945286, 0.30119693)
-texture = ExtResource("1_b3bc3")
-script = ExtResource("2_3b2b5")
-
-[node name="技能槽1" type="Panel" parent="快捷栏" unique_id=1447864394]
-custom_minimum_size = Vector2(35, 0)
-layout_mode = 2
-script = ExtResource("3_0mc3e")
-
-[node name="按键提示" type="Label" parent="快捷栏/技能槽1" unique_id=274013819]
-layout_mode = 0
-offset_left = -1.9999983
-offset_top = 35.0
-offset_right = 8.000002
-offset_bottom = 58.0
-rotation = -1.5707964
-text = "1"
-
-[node name="图标" type="TextureRect" parent="快捷栏/技能槽1" unique_id=429705392]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("4_2n5f6")
-
-[node name="技能槽2" type="Panel" parent="快捷栏" unique_id=998802787]
-custom_minimum_size = Vector2(35, 10)
-layout_mode = 2
-script = ExtResource("3_0mc3e")
-
-[node name="按键提示" type="Label" parent="快捷栏/技能槽2" unique_id=1426361055]
-layout_mode = 0
-offset_left = -1.9999983
-offset_top = 34.0
-offset_right = 8.000002
-offset_bottom = 57.0
-rotation = -1.5707964
-text = "2"
-
-[node name="图标" type="TextureRect" parent="快捷栏/技能槽2" unique_id=1219812035]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("4_2n5f6")
-
-[node name="技能槽3" type="Panel" parent="快捷栏" unique_id=124657180]
-custom_minimum_size = Vector2(35, 10)
-layout_mode = 2
-script = ExtResource("3_0mc3e")
-
-[node name="按键提示" type="Label" parent="快捷栏/技能槽3" unique_id=1298456560]
-layout_mode = 0
-offset_left = -1.9999983
-offset_top = 34.0
-offset_right = 8.000002
-offset_bottom = 57.0
-rotation = -1.5707964
-text = "3"
-
-[node name="图标" type="TextureRect" parent="快捷栏/技能槽3" unique_id=1448390090]
-layout_mode = 0
-offset_left = 45.12719
-offset_top = -4.549217
-offset_right = 85.12719
-offset_bottom = 35.450783
-script = ExtResource("4_2n5f6")
-
-[node name="技能槽4" type="Panel" parent="快捷栏" unique_id=1496281062]
-custom_minimum_size = Vector2(35, 10)
-layout_mode = 2
-script = ExtResource("3_0mc3e")
-
-[node name="按键提示" type="Label" parent="快捷栏/技能槽4" unique_id=272720480]
-layout_mode = 0
-offset_left = -1.9999983
-offset_top = 34.0
-offset_right = 8.000002
-offset_bottom = 57.0
-rotation = -1.5707964
-text = "4"
-
-[node name="图标" type="TextureRect" parent="快捷栏/技能槽4" unique_id=1176585454]
-layout_mode = 0
-offset_left = -76.387344
-offset_right = -36.387344
-offset_bottom = 39.999996
-script = ExtResource("4_2n5f6")
-
-[node name="技能槽5" type="Panel" parent="快捷栏" unique_id=1010719748]
-custom_minimum_size = Vector2(35, 0)
-layout_mode = 2
-script = ExtResource("3_0mc3e")
-
-[node name="按键提示" type="Label" parent="快捷栏/技能槽5" unique_id=1913287878]
-layout_mode = 0
-offset_left = -1.9999983
-offset_top = 35.0
-offset_right = 8.000002
-offset_bottom = 58.0
-rotation = -1.5707964
-text = "5"
-
-[node name="图标" type="TextureRect" parent="快捷栏/技能槽5" unique_id=1648653676]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("4_2n5f6")
-
-[node name="状态提示" type="Panel" parent="." unique_id=390174911]
-custom_minimum_size = Vector2(200, 45)
-offset_left = 1160.0
-offset_top = 50.0
-offset_right = 1412.0
-offset_bottom = 242.0
-
-[node name="状态提示" type="Label" parent="状态提示" unique_id=913416616]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
-anchor_top = 0.947
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.947
-offset_left = -239.0
-offset_top = -140.824
-offset_right = -15.0
-offset_bottom = -13.824005
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = -8.0
+theme_override_colors/font_color = Color(0.72, 0.95, 1, 1)
+text = "形态：3D"
+vertical_alignment = 1
+
+[node name="生命值文本" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 802.0
+offset_right = 344.0
+offset_bottom = 828.0
+theme_override_colors/font_color = Color(0.75, 0.85, 0.92, 1)
+text = "玩家生命值: 100 / 100"
+
+[node name="生命值条" type="ProgressBar" parent="."]
+offset_left = 24.0
+offset_top = 834.0
+offset_right = 324.0
+offset_bottom = 858.0
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_bar_fill")
+value = 100.0
+show_percentage = false
+
+[node name="快捷栏" type="HBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -118.0
+offset_right = 144.0
+offset_bottom = -38.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "❗ 版本：BETA 1.2.8  💦
+theme_override_constants/separation = 12
+alignment = 1
 
-✨ 【开发阶段】✨
-后期完善后不使用技能不显示
-开始移动有BUG,自己设置！"
+[node name="技能槽1" type="Panel" parent="快捷栏"]
+custom_minimum_size = Vector2(84, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("2_slot")
+slot_index = 0
 
-[node name="按键提示" type="Label" parent="状态提示" unique_id=310700663]
+[node name="按键提示" type="Label" parent="快捷栏/技能槽1"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 3.0
+offset_right = 59.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.65, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "R"
+
+[node name="图标" type="TextureRect" parent="快捷栏/技能槽1"]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 4.2510004
-anchor_top = 16.231
-anchor_right = 4.2510004
-anchor_bottom = 16.231
-offset_left = -1027.2521
-offset_top = -3104.352
-offset_right = -912.2521
-offset_bottom = -3071.352
-text = "⚠   状态提示："
-
-[node name="ESC菜单" type="Panel" parent="." unique_id=18016604]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -199.0
-offset_top = -148.0
-offset_right = 201.0
-offset_bottom = 152.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("3_g6l6n")
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="标题" type="Label" parent="ESC菜单" unique_id=1719665376]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -27.0
-offset_top = 25.0
-offset_right = 26.0
-offset_bottom = 70.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 24
-text = "· 设置 ·"
+[node name="技能槽2" type="Panel" parent="快捷栏"]
+custom_minimum_size = Vector2(84, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("2_slot")
+slot_index = 1
 
-[node name="1返回" type="Button" parent="ESC菜单" unique_id=1460004118]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -52.0
-offset_top = -55.0
-offset_right = 52.0
-offset_bottom = -24.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "返回此游戏"
+[node name="按键提示" type="Label" parent="快捷栏/技能槽2"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 3.0
+offset_right = 59.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.65, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "E"
 
-[node name="2改键" type="Button" parent="ESC菜单" unique_id=787414519]
+[node name="图标" type="TextureRect" parent="快捷栏/技能槽2"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -52.0
-offset_top = -15.5
-offset_right = 52.0
-offset_bottom = 15.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "更改按键绑定"
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="3退出游戏" type="Button" parent="ESC菜单" unique_id=1025007487]
+[node name="技能槽3" type="Panel" parent="快捷栏"]
+custom_minimum_size = Vector2(84, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("2_slot")
+slot_index = 2
+
+[node name="按键提示" type="Label" parent="快捷栏/技能槽3"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 3.0
+offset_right = 59.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.65, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Q"
+
+[node name="图标" type="TextureRect" parent="快捷栏/技能槽3"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -52.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="状态提示" type="Panel" parent="."]
+offset_left = 1160.0
 offset_top = 24.0
-offset_right = 52.0
-offset_bottom = 55.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "退出此游戏
-"
+offset_right = 1476.0
+offset_bottom = 184.0
+theme_override_styles/panel = SubResource("Style_panel")
 
-[node name="改键面板" type="Panel" parent="." unique_id=643537817]
+[node name="状态提示" type="Label" parent="状态提示"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = -8.0
+theme_override_colors/font_color = Color(0.78, 0.88, 0.95, 1)
+theme_override_font_sizes/font_size = 13
+text = "版本：BETA 2.0.0"
+
+[node name="交互提示" type="Label" parent="."]
 visible = false
-anchors_preset = 8
+offset_left = 550.0
+offset_top = 734.0
+offset_right = 950.0
+offset_bottom = 774.0
+theme_override_colors/font_color = Color(0.85, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "按 F 交互"
+horizontal_alignment = 1
+
+[node name="ESC菜单" type="Panel" parent="."]
+visible = false
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -200.0
-offset_top = -150.0
+offset_top = -160.0
 offset_right = 200.0
-offset_bottom = 150.0
+offset_bottom = 160.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("4_qui0h")
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("3_esc")
 
-[node name="标题" type="Label" parent="改键面板" unique_id=58759599]
+[node name="标题" type="Label" parent="ESC菜单"]
 layout_mode = 0
-offset_left = 156.0
-offset_top = 16.0
-offset_right = 241.0
-offset_bottom = 49.0
-scale = Vector2(1.280186, 1.1374954)
-text = "改键面板"
-
-[node name="动作列表" type="VBoxContainer" parent="改键面板" unique_id=2121940210]
-layout_mode = 0
-offset_left = 15.000015
-offset_top = 53.0
-offset_right = 75.000015
-offset_bottom = 308.0
-scale = Vector2(0.99393964, 0.93088263)
-
-[node name="前进行" type="HBoxContainer" parent="改键面板/动作列表" unique_id=1737129401]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="改键面板/动作列表/前进行" unique_id=707013545]
-layout_mode = 2
-text = "前进"
-
-[node name="按键显示" type="Button" parent="改键面板/动作列表/前进行" unique_id=1361749863]
-layout_mode = 2
-
-[node name="后退行" type="HBoxContainer" parent="改键面板/动作列表" unique_id=166440609]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="改键面板/动作列表/后退行" unique_id=1842107785]
-layout_mode = 2
-text = "后退"
-
-[node name="按键显示" type="Button" parent="改键面板/动作列表/后退行" unique_id=1239668749]
-layout_mode = 2
-
-[node name="左行" type="HBoxContainer" parent="改键面板/动作列表" unique_id=288386822]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="改键面板/动作列表/左行" unique_id=793401334]
-layout_mode = 2
-text = "左行"
-
-[node name="按键显示" type="Button" parent="改键面板/动作列表/左行" unique_id=604612340]
-layout_mode = 2
-
-[node name="右行" type="HBoxContainer" parent="改键面板/动作列表" unique_id=895280634]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="改键面板/动作列表/右行" unique_id=1139633240]
-layout_mode = 2
-text = "右行"
-
-[node name="按键显示" type="Button" parent="改键面板/动作列表/右行" unique_id=452339474]
-layout_mode = 2
-
-[node name="跳行" type="HBoxContainer" parent="改键面板/动作列表" unique_id=1461269477]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="改键面板/动作列表/跳行" unique_id=1878606217]
-layout_mode = 2
-text = "跳跃"
-
-[node name="按键显示" type="Button" parent="改键面板/动作列表/跳行" unique_id=849933945]
-layout_mode = 2
-
-[node name="背包行" type="HBoxContainer" parent="改键面板/动作列表" unique_id=750678094]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="改键面板/动作列表/背包行" unique_id=1750756796]
-layout_mode = 2
-text = "打开/关闭背包"
-
-[node name="按键显示" type="Button" parent="改键面板/动作列表/背包行" unique_id=1179947550]
-layout_mode = 2
-
-[node name="手电筒行" type="HBoxContainer" parent="改键面板/动作列表" unique_id=285496035]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="改键面板/动作列表/手电筒行" unique_id=186201512]
-layout_mode = 2
-text = "开/关手电筒"
-
-[node name="按键显示" type="Button" parent="改键面板/动作列表/手电筒行" unique_id=571624462]
-layout_mode = 2
-
-[node name="重置按钮" type="Button" parent="改键面板" unique_id=521672539]
-layout_mode = 0
-offset_left = 262.0
-offset_top = 249.0
-offset_right = 318.0
-offset_bottom = 291.0
+offset_left = 0.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 58.0
 theme_override_font_sizes/font_size = 24
+text = "· 设置 ·"
+horizontal_alignment = 1
+
+[node name="1返回" type="Button" parent="ESC菜单"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 116.0
+offset_right = 300.0
+offset_bottom = 154.0
+text = "返回此游戏"
+
+[node name="2改键" type="Button" parent="ESC菜单"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 166.0
+offset_right = 300.0
+offset_bottom = 204.0
+text = "更改按键绑定"
+
+[node name="3退出游戏" type="Button" parent="ESC菜单"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 216.0
+offset_right = 300.0
+offset_bottom = 254.0
+text = "退出游戏"
+
+[node name="改键面板" type="Panel" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -215.0
+offset_right = 230.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("4_rebind")
+
+[node name="标题" type="Label" parent="改键面板"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 12.0
+offset_right = 460.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 20
+text = "改键面板"
+horizontal_alignment = 1
+
+[node name="动作列表" type="VBoxContainer" parent="改键面板"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 52.0
+offset_right = 440.0
+offset_bottom = 372.0
+
+[node name="重置按钮" type="Button" parent="改键面板"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 384.0
+offset_right = 336.0
+offset_bottom = 424.0
 text = "重置"
 
-[node name="关闭按钮" type="Button" parent="改键面板" unique_id=2127414368]
+[node name="关闭按钮" type="Button" parent="改键面板"]
 layout_mode = 0
-offset_left = 332.0
-offset_top = 250.0
-offset_right = 388.0
-offset_bottom = 292.0
-theme_override_colors/font_color = Color(1, 0.098479755, 0.06548806, 1)
-theme_override_font_sizes/font_size = 24
+offset_left = 348.0
+offset_top = 384.0
+offset_right = 448.0
+offset_bottom = 424.0
 text = "关闭"
 
-[node name="背包面板" type="Panel" parent="." unique_id=780706592]
+[node name="背包面板" type="Panel" parent="."]
 visible = false
-offset_left = 420.87207
-offset_top = 452.55902
-offset_right = 458.87207
-offset_bottom = 492.55902
-script = ExtResource("5_vrfts")
-skill_list = Array[ExtResource("8_i1vam")]([ExtResource("9_q77pa")])
-
-[node name="背景" type="ColorRect" parent="背包面板" unique_id=1863713129]
-layout_mode = 0
-offset_left = 79.38489
-offset_top = -151.90552
-offset_right = 581.3849
-offset_bottom = 184.09448
-color = Color(0.76493275, 0.76493275, 0.7649329, 1)
-
-[node name="标题" type="Label" parent="背包面板" unique_id=763469552]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 9.625
-anchor_right = 9.625
-offset_left = -275.6221
-offset_top = -142.55902
-offset_right = -158.6221
-offset_bottom = -83.106964
-scale = Vector2(1.2951612, 1.2951612)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "                             ●    玩家背包    ●"
-
-[node name="关闭按钮" type="Button" parent="背包面板" unique_id=1708398219]
-layout_mode = 1
-anchors_preset = -1
-offset_left = 433.1279
-offset_top = 134.99998
-offset_right = 533.6272
-offset_bottom = 165.99998
-scale = Vector2(1.3202145, 1.3202145)
-text = "关闭背包"
-
-[node name="技能网格" type="GridContainer" parent="背包面板" unique_id=916315547]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.5250015
-anchor_top = 1.65
-anchor_right = 0.475
-anchor_bottom = 1.65
-offset_left = 175.00006
-offset_top = -68.0
-offset_right = 1215.0
-offset_bottom = 5258.0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -230.0
+offset_right = 310.0
+offset_bottom = 230.0
 grow_horizontal = 2
 grow_vertical = 2
-rotation = -1.3719072
-scale = Vector2(0.059766524, 0.05407727)
-metadata/_edit_use_anchors_ = true
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("5_backpack")
+skill_list = Array[ExtResource("6_skill_script")]([ExtResource("7_erxiang"), ExtResource("8_chongfeng")])
 
-[node name="TextureRect" type="TextureRect" parent="背包面板/技能网格" unique_id=2044522833]
-layout_mode = 2
+[node name="标题" type="Label" parent="背包面板"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 14.0
+offset_right = 620.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 22
+text = "● 玩家背包 ●"
+horizontal_alignment = 1
 
-[node name="TextureRect2" type="TextureRect" parent="背包面板/技能网格" unique_id=207700347]
-layout_mode = 2
+[node name="技能网格" type="GridContainer" parent="背包面板"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 80.0
+offset_right = 580.0
+offset_bottom = 380.0
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 18
+columns = 5
 
-[node name="TextureRect3" type="TextureRect" parent="背包面板/技能网格" unique_id=628855067]
-layout_mode = 2
-
-[node name="TextureRect4" type="TextureRect" parent="背包面板/技能网格" unique_id=203103546]
-layout_mode = 2
-
-[node name="TextureRect5" type="TextureRect" parent="背包面板/技能网格" unique_id=545017656]
-layout_mode = 2
-
-[node name="world" type="Node3D" parent="." unique_id=1058470452]
+[node name="关闭按钮" type="Button" parent="背包面板"]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 400.0
+offset_right = 590.0
+offset_bottom = 440.0
+text = "关闭背包"
 
 [connection signal="pressed" from="ESC菜单/1返回" to="ESC菜单" method="_on_返回_pressed"]
 [connection signal="pressed" from="ESC菜单/2改键" to="ESC菜单" method="_on_改键_pressed"]

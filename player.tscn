@@ -1,41 +1,85 @@
 [gd_scene format=3 uid="uid://dsp7ggyfem7qi"]
 
-[ext_resource type="Script" uid="uid://dq3plwh63xx30" path="res://player.gd" id="1_4flbx"]
-[ext_resource type="PackedScene" uid="uid://cydi61l7x6amm" path="res://UI.tscn" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://dq3plwh63xx30" path="res://player.gd" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://cydi61l7x6amm" path="res://UI.tscn" id="2_ui"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_sweqy"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
 size = Vector3(0.5, 1.8, 0.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_onrkg"]
+[sub_resource type="StandardMaterial3D" id="Mat_body"]
+albedo_color = Color(0.15, 0.21, 0.28, 1)
+metallic = 0.3
+roughness = 0.6
 
-[node name="player" type="Node3D" unique_id=238147147]
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+material = SubResource("Mat_body")
 
-[node name="player" type="CharacterBody3D" parent="." unique_id=1521504328 node_paths=PackedStringArray("ui") groups=["player"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.437598, 0)
-script = ExtResource("1_4flbx")
-ui = NodePath("../ui")
+[sub_resource type="StandardMaterial3D" id="Mat_cyan"]
+albedo_color = Color(0.2, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.2, 0.9, 1, 1)
+emission_energy_multiplier = 2.0
 
-[node name="CameraPivot" type="Node3D" parent="player" unique_id=570137457]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+[sub_resource type="BoxMesh" id="BoxMesh_visor"]
+material = SubResource("Mat_cyan")
+size = Vector3(0.34, 0.06, 0.03)
 
-[node name="Camera3D" type="Camera3D" parent="player/CameraPivot" unique_id=1161615903]
-transform = Transform3D(1, 0, 0, 0, 0.9595354, 0.28158793, 0, -0.28158793, 0.9595354, -0.00269866, -0.9162464, -0.28780276)
-current = true
+[sub_resource type="BoxMesh" id="BoxMesh_blade"]
+material = SubResource("Mat_cyan")
+size = Vector3(0.04, 0.06, 0.9)
 
-[node name="Weapon" type="Node3D" parent="player" unique_id=1034175259]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.3, 0.8)
+[sub_resource type="BoxMesh" id="BoxMesh_backstripe"]
+material = SubResource("Mat_cyan")
+size = Vector3(0.28, 0.05, 0.02)
 
-[node name="Flashlight" type="SpotLight3D" parent="player" unique_id=508343316]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68823344, -0.19999981, -0.35766858)
-light_energy = 5.0
-spot_range = 20.0
-spot_angle = 30.0
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_player")
+ui = NodePath("ui")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=209065673]
-shape = SubResource("BoxShape3D_sweqy")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_body")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="player" unique_id=1743896815]
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="VisualRoot"]
 transform = Transform3D(0.4682137, 0, 0, 0, 1.7799442, 0, 0, 0, 0.45979574, 0, 0, 0)
-mesh = SubResource("BoxMesh_onrkg")
+mesh = SubResource("BoxMesh_body")
 
-[node name="ui" parent="." unique_id=1633040772 instance=ExtResource("2_onrkg")]
+[node name="Visor" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.235)
+mesh = SubResource("BoxMesh_visor")
+
+[node name="BackStripe" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.235)
+mesh = SubResource("BoxMesh_backstripe")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.7, 0)
+
+[node name="CameraArm" type="SpringArm3D" parent="CameraPivot"]
+spring_length = 4.5
+margin = 0.2
+collision_mask = 1
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/CameraArm"]
+current = true
+fov = 70.0
+
+[node name="Weapon" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, -0.1, -0.3)
+visible = false
+
+[node name="Blade" type="MeshInstance3D" parent="Weapon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
+mesh = SubResource("BoxMesh_blade")
+
+[node name="Flashlight" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.35, -0.25)
+visible = false
+light_energy = 3.0
+spot_range = 16.0
+spot_angle = 28.0
+
+[node name="ui" parent="." instance=ExtResource("2_ui")]

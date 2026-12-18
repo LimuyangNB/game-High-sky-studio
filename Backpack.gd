@@ -7,7 +7,7 @@ extends Panel
 
 func _ready():
 	print("网格节点: ", grid)
-	modulate = Color(1, 1, 1, 0.5)
+	modulate = Color(1, 1, 1, 1.0)
 	close_btn.pressed.connect(_on_close_pressed)
 	populate_grid()
 
