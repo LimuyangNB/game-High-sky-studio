@@ -28,3 +28,26 @@ shape = SubResource("BoxShape3D_4gyqm")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Enemies/Enemy1" unique_id=992823951]
 mesh = SubResource("BoxMesh_iifgy")
+
+[node name="StateLabel" type="Label3D" parent="Enemies/Enemy1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+visible = false
+pixel_size = 0.006
+billboard = 1
+no_depth_test = true
+outline_size = 8
+outline_modulate = Color(0.02, 0.03, 0.05, 1)
+text = "蓄力"
+font_size = 40
+
+[node name="ScanMarker" type="Label3D" parent="Enemies/Enemy1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+visible = false
+pixel_size = 0.006
+billboard = 1
+no_depth_test = true
+outline_size = 8
+outline_modulate = Color(0.02, 0.03, 0.05, 1)
+modulate = Color(1, 0.4, 0.4, 1)
+text = "弱点"
+font_size = 36

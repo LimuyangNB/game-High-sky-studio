@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://c2d8k4n6p9q1a"]
+
+[ext_resource type="Script" path="res://DuanliuSkill.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://assets/icons/game-icons/duanliu.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "duanliu"
+name = "赛博点穴·断流"
+icon = ExtResource("2_icon")
+description = "短扇形近战命中敌人或机关，挂“断流”标记 2.5 秒：打断敌人下一次技能并使其额外冷却 1 秒；机关定住 2 秒。冷却 20 秒。"
+cooldown = 20.0

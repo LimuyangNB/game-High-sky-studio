@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://SupplyStation.gd" id="1_script"]
+[ext_resource type="Material" path="res://assets/materials/mat_metal.tres" id="2_metal"]
+[ext_resource type="Material" path="res://assets/materials/mat_emit_cyan.tres" id="3_cyan"]
+
+[sub_resource type="BoxShape3D" id="Shape_station"]
+size = Vector3(0.9, 1.2, 0.9)
+
+[sub_resource type="BoxMesh" id="Mesh_station"]
+material = ExtResource("2_metal")
+size = Vector3(0.9, 1.2, 0.9)
+
+[sub_resource type="BoxMesh" id="Mesh_top"]
+material = ExtResource("3_cyan")
+size = Vector3(0.95, 0.1, 0.95)
+
+[node name="SupplyStation" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_station")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_station")
+
+[node name="MeshTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("Mesh_top")
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+pixel_size = 0.006
+billboard = 1
+no_depth_test = false
+outline_size = 8
+outline_modulate = Color(0.02, 0.03, 0.05, 1)
+modulate = Color(0.8, 0.95, 1, 1)
+text = "补给站 · F"
+font_size = 36
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+light_color = Color(0.3, 0.85, 1, 1)
+light_energy = 1.8
+omni_range = 4.0

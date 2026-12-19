@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/dusk_sky.gdshader" id="1_sky"]
+
+[resource]
+shader = ExtResource("1_sky")
+shader_parameter/sky_top_color = Color(0.055, 0.11, 0.28, 1)
+shader_parameter/sky_upper_color = Color(0.22, 0.28, 0.56, 1)
+shader_parameter/sky_horizon_color = Color(1, 0.48, 0.26, 1)
+shader_parameter/sky_horizon_cool_color = Color(0.52, 0.35, 0.55, 1)
+shader_parameter/ground_color = Color(0.035, 0.04, 0.065, 1)
+shader_parameter/sun_color = Color(1, 0.72, 0.4, 1)
+shader_parameter/cloud_dark_color = Color(0.12, 0.14, 0.27, 1)
+shader_parameter/cloud_lit_color = Color(1, 0.58, 0.34, 1)
+shader_parameter/cloud_rim_color = Color(1, 0.86, 0.66, 1)
+shader_parameter/sun_disk_intensity = 24.0
+shader_parameter/sun_glow_intensity = 0.7
+shader_parameter/cloud_coverage = 0.54
+shader_parameter/cloud_scale = 0.85
+shader_parameter/cloud_speed = 0.01
+shader_parameter/cloud_opacity = 0.92

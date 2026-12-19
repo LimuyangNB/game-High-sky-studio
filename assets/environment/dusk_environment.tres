@@ -1,0 +1,33 @@
+[gd_resource type="Environment" load_steps=2 format=3]
+
+[ext_resource type="Sky" path="res://assets/sky/dusk_sky.tres" id="1_sky"]
+
+[resource]
+background_mode = 2
+sky = ExtResource("1_sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.44, 0.48, 0.58, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 1.0
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 0.82
+tonemap_white = 1.0
+glow_enabled = true
+glow_intensity = 0.55
+glow_strength = 1.0
+glow_bloom = 0.08
+glow_blend_mode = 1
+glow_hdr_threshold = 1.0
+glow_hdr_scale = 2.0
+fog_enabled = true
+fog_light_color = Color(0.48, 0.36, 0.42, 1)
+fog_light_energy = 0.65
+fog_sun_scatter = 0.45
+fog_density = 0.004
+fog_aerial_perspective = 0.35
+fog_sky_affect = 0.2
+adjustment_enabled = true
+adjustment_brightness = 1.0
+adjustment_contrast = 1.02
+adjustment_saturation = 1.0

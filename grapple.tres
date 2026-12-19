@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://c9h4v6z1s7w3d"]
+
+[ext_resource type="Script" path="res://GrappleSkill.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://assets/icons/game-icons/grapple.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "grapple"
+name = "墨线钩索"
+icon = ExtResource("2_icon")
+description = "向锚点发射钩索将自己拉过去；钩中敌人可拉近并打断其蓄力。冷却 12 秒。"
+cooldown = 12.0

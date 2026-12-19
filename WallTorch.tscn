@@ -1,0 +1,106 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://Torch.gd" id="1_script"]
+[ext_resource type="Material" path="res://assets/materials/mat_torch_metal.tres" id="2_metal"]
+[ext_resource type="Material" path="res://assets/materials/mat_torch_flame.tres" id="3_flame"]
+[ext_resource type="Material" path="res://assets/materials/mat_torch_glow.tres" id="4_glow"]
+[ext_resource type="Material" path="res://assets/materials/mat_emit_orange.tres" id="5_coal"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx/torch_flame.png" id="6_flame_tex"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx/torch_glow.png" id="7_glow_tex"]
+
+[sub_resource type="BoxMesh" id="mesh_plate"]
+material = ExtResource("2_metal")
+size = Vector3(0.28, 0.4, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_arm"]
+material = ExtResource("2_metal")
+size = Vector3(0.07, 0.07, 0.44)
+
+[sub_resource type="CylinderMesh" id="mesh_bowl"]
+material = ExtResource("2_metal")
+top_radius = 0.23
+bottom_radius = 0.13
+height = 0.18
+radial_segments = 20
+rings = 3
+
+[sub_resource type="TorusMesh" id="mesh_rim"]
+material = ExtResource("2_metal")
+inner_radius = 0.2
+outer_radius = 0.25
+rings = 20
+ring_segments = 8
+
+[sub_resource type="SphereMesh" id="mesh_coals"]
+material = ExtResource("5_coal")
+radius = 0.13
+height = 0.16
+radial_segments = 16
+rings = 8
+
+[node name="WallTorch" type="Node3D" groups=["torch"]]
+script = ExtResource("1_script")
+base_energy = 2.2
+flicker_strength = 0.23
+flicker_speed = 8.1
+sway_strength = 0.05
+phase_offset = 1.7
+cast_shadows = true
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+mesh = SubResource("mesh_plate")
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.22)
+mesh = SubResource("mesh_arm")
+
+[node name="Bowl" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0.44)
+mesh = SubResource("mesh_bowl")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.44)
+mesh = SubResource("mesh_rim")
+
+[node name="Coals" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0.44)
+mesh = SubResource("mesh_coals")
+
+[node name="Glow" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.44)
+material_override = ExtResource("4_glow")
+modulate = Color(1.0, 0.6, 0.28, 1)
+pixel_size = 0.006
+billboard = 1
+shaded = false
+double_sided = true
+texture_filter = 5
+texture = ExtResource("7_glow_tex")
+render_priority = 0
+
+[node name="Flame" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.44)
+material_override = ExtResource("3_flame")
+modulate = Color(1.2, 0.75, 0.36, 1)
+pixel_size = 0.0019
+billboard = 2
+shaded = false
+double_sided = true
+texture_filter = 5
+texture = ExtResource("6_flame_tex")
+render_priority = 1
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0.44)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 2.2
+light_specular = 0.7
+omni_range = 6.5
+omni_attenuation = 1.25
+omni_shadow_mode = 1
+shadow_enabled = true
+shadow_bias = 0.08
+shadow_normal_bias = 2.0
+shadow_opacity = 0.85
+shadow_blur = 1.5

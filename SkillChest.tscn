@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://SkillChest.gd" id="1_script"]
+[ext_resource type="Material" path="res://assets/materials/mat_wood.tres" id="2_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_metal.tres" id="3_metal"]
+[ext_resource type="Material" path="res://assets/materials/mat_emit_orange.tres" id="4_orange"]
+[ext_resource type="Texture2D" path="res://assets/icons/game-icons/chest.svg" id="5_icon"]
+[ext_resource type="Script" path="res://Skill.gd" id="6_skill_script"]
+[ext_resource type="Resource" path="res://duanliu.tres" id="7_duanliu"]
+[ext_resource type="Resource" path="res://steel_coil.tres" id="8_steel_coil"]
+[ext_resource type="Resource" path="res://grapple.tres" id="9_grapple"]
+
+[sub_resource type="BoxShape3D" id="Shape_chest"]
+size = Vector3(1.0, 0.82, 0.7)
+
+[sub_resource type="BoxMesh" id="Mesh_base"]
+material = ExtResource("2_wood")
+size = Vector3(1.0, 0.55, 0.7)
+
+[sub_resource type="BoxMesh" id="Mesh_lid"]
+material = ExtResource("2_wood")
+size = Vector3(1.05, 0.16, 0.75)
+
+[sub_resource type="BoxMesh" id="Mesh_band_vertical"]
+material = ExtResource("3_metal")
+size = Vector3(0.08, 0.62, 0.74)
+
+[sub_resource type="BoxMesh" id="Mesh_band_horizontal"]
+material = ExtResource("3_metal")
+size = Vector3(1.06, 0.05, 0.76)
+
+[sub_resource type="BoxMesh" id="Mesh_glow"]
+material = ExtResource("4_orange")
+size = Vector3(0.18, 0.18, 0.04)
+
+[node name="SkillChest" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+skills = Array[ExtResource("6_skill_script")]([ExtResource("7_duanliu"), ExtResource("8_steel_coil"), ExtResource("9_grapple")])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+shape = SubResource("Shape_chest")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("Mesh_base")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+mesh = SubResource("Mesh_lid")
+
+[node name="BandLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.36, 0)
+mesh = SubResource("Mesh_band_vertical")
+
+[node name="BandRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.36, 0)
+mesh = SubResource("Mesh_band_vertical")
+
+[node name="BandTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+mesh = SubResource("Mesh_band_horizontal")
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, -0.37)
+mesh = SubResource("Mesh_glow")
+
+[node name="GlowLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.2)
+light_color = Color(1, 0.5, 0.2, 1)
+light_energy = 2.0
+omni_range = 4.0
+
+[node name="TitleLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+pixel_size = 0.006
+billboard = 1
+no_depth_test = false
+outline_size = 8
+outline_modulate = Color(0.02, 0.03, 0.05, 1)
+modulate = Color(1, 0.72, 0.4, 1)
+text = "技能箱"
+font_size = 40
+
+[node name="Icon" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+pixel_size = 0.0012
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.78, 0.45, 0.95)
+texture = ExtResource("5_icon")

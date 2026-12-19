@@ -1,0 +1,131 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://Torch.gd" id="1_script"]
+[ext_resource type="Material" path="res://assets/materials/mat_torch_metal.tres" id="2_metal"]
+[ext_resource type="Material" path="res://assets/materials/mat_wood.tres" id="3_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_emit_orange.tres" id="4_coal"]
+[ext_resource type="Material" path="res://assets/materials/mat_torch_flame.tres" id="5_flame"]
+[ext_resource type="Material" path="res://assets/materials/mat_torch_glow.tres" id="6_glow"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx/torch_flame.png" id="7_flame_tex"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx/torch_glow.png" id="8_glow_tex"]
+
+[sub_resource type="CylinderMesh" id="mesh_base"]
+material = ExtResource("2_metal")
+top_radius = 0.34
+bottom_radius = 0.42
+height = 0.12
+radial_segments = 24
+rings = 2
+
+[sub_resource type="CylinderMesh" id="mesh_pole"]
+material = ExtResource("3_wood")
+top_radius = 0.05
+bottom_radius = 0.07
+height = 1.35
+radial_segments = 16
+rings = 2
+
+[sub_resource type="CylinderMesh" id="mesh_band"]
+material = ExtResource("2_metal")
+top_radius = 0.073
+bottom_radius = 0.073
+height = 0.075
+radial_segments = 16
+rings = 2
+
+[sub_resource type="CylinderMesh" id="mesh_bowl"]
+material = ExtResource("2_metal")
+top_radius = 0.30
+bottom_radius = 0.17
+height = 0.22
+radial_segments = 24
+rings = 4
+
+[sub_resource type="TorusMesh" id="mesh_rim"]
+material = ExtResource("2_metal")
+inner_radius = 0.265
+outer_radius = 0.315
+rings = 24
+ring_segments = 8
+
+[sub_resource type="SphereMesh" id="mesh_coals"]
+material = ExtResource("4_coal")
+radius = 0.17
+height = 0.2
+radial_segments = 16
+rings = 8
+
+[node name="Torch" type="Node3D" groups=["torch"]]
+script = ExtResource("1_script")
+base_energy = 2.6
+flicker_strength = 0.24
+flicker_speed = 7.3
+sway_strength = 0.055
+phase_offset = 0.0
+cast_shadows = true
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("mesh_base")
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.795, 0)
+mesh = SubResource("mesh_pole")
+
+[node name="BandLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+mesh = SubResource("mesh_band")
+
+[node name="BandHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.31, 0)
+mesh = SubResource("mesh_band")
+
+[node name="Bowl" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0)
+mesh = SubResource("mesh_bowl")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("mesh_rim")
+
+[node name="Coals" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.64, 0)
+mesh = SubResource("mesh_coals")
+
+[node name="Glow" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.97, 0)
+material_override = ExtResource("6_glow")
+modulate = Color(1.05, 0.62, 0.28, 1)
+pixel_size = 0.007
+billboard = 1
+shaded = false
+double_sided = true
+texture_filter = 5
+texture = ExtResource("8_glow_tex")
+render_priority = 0
+
+[node name="Flame" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.97, 0)
+material_override = ExtResource("5_flame")
+modulate = Color(1.3, 0.8, 0.38, 1)
+pixel_size = 0.0022
+billboard = 2
+shaded = false
+double_sided = true
+texture_filter = 5
+texture = ExtResource("7_flame_tex")
+render_priority = 1
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.98, 0)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 2.6
+light_specular = 0.7
+omni_range = 7.5
+omni_attenuation = 1.25
+omni_shadow_mode = 1
+shadow_enabled = true
+shadow_bias = 0.08
+shadow_normal_bias = 2.0
+shadow_opacity = 0.85
+shadow_blur = 1.5

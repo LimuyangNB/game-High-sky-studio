@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dq3plwh63xx30" path="res://player.gd" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://cydi61l7x6amm" path="res://UI.tscn" id="2_ui"]
+[ext_resource type="Material" path="res://assets/materials/mat_leather.tres" id="3_leather"]
+[ext_resource type="Texture2D" path="res://assets/icons/game-icons/erxiangbo.svg" id="4_paper"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_body"]
 size = Vector3(0.5, 1.8, 0.5)
@@ -32,6 +34,22 @@ size = Vector3(0.04, 0.06, 0.9)
 material = SubResource("Mat_cyan")
 size = Vector3(0.28, 0.05, 0.02)
 
+[sub_resource type="BoxMesh" id="BoxMesh_backpack"]
+material = ExtResource("3_leather")
+size = Vector3(0.36, 0.44, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="Mat_guard"]
+transparency = 1
+albedo_color = Color(0.25, 0.75, 1, 0.32)
+emission_enabled = true
+emission = Color(0.2, 0.7, 1, 1)
+emission_energy_multiplier = 1.6
+shading_mode = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_guard"]
+material = SubResource("Mat_guard")
+size = Vector3(0.95, 1.3, 0.05)
+
 [node name="Player" type="CharacterBody3D" groups=["player"]]
 collision_layer = 2
 collision_mask = 13
@@ -54,6 +72,24 @@ mesh = SubResource("BoxMesh_visor")
 [node name="BackStripe" type="MeshInstance3D" parent="VisualRoot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.235)
 mesh = SubResource("BoxMesh_backstripe")
+
+[node name="BackpackMesh" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.38)
+mesh = SubResource("BoxMesh_backpack")
+
+[node name="BlockGuard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.55)
+visible = false
+mesh = SubResource("BoxMesh_guard")
+
+[node name="PaperMark" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+visible = false
+pixel_size = 0.0015
+billboard = 1
+no_depth_test = true
+modulate = Color(0.55, 0.95, 1, 0.95)
+texture = ExtResource("4_paper")
 
 [node name="CameraPivot" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.7, 0)

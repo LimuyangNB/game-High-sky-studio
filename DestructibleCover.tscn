@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://DestructibleCover.gd" id="1_script"]
+[ext_resource type="Material" path="res://assets/materials/mat_wood.tres" id="2_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_metal.tres" id="3_metal"]
+
+[sub_resource type="BoxShape3D" id="Shape_cover"]
+size = Vector3(1.0, 1.0, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_cover"]
+material = ExtResource("2_wood")
+size = Vector3(1.0, 1.0, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_band"]
+material = ExtResource("3_metal")
+size = Vector3(1.04, 0.08, 0.84)
+
+[node name="DestructibleCover" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_cover")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_cover")
+
+[node name="BandTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+mesh = SubResource("Mesh_band")
+
+[node name="BandBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+mesh = SubResource("Mesh_band")
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+pixel_size = 0.006
+billboard = 1
+no_depth_test = false
+outline_size = 8
+outline_modulate = Color(0.02, 0.03, 0.05, 1)
+modulate = Color(1, 0.65, 0.35, 0.8)
+text = "掩体"
+font_size = 26

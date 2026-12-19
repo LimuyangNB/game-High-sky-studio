@@ -1,12 +1,12 @@
 [gd_resource type="Resource" format=3 uid="uid://c7n3wq9x2m4pa"]
 
 [ext_resource type="Script" path="res://ChargeSkill.gd" id="1_skill"]
-[ext_resource type="Texture2D" path="res://icons/chongfeng.svg" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/icons/game-icons/chongfeng.svg" id="2_icon"]
 
 [resource]
 script = ExtResource("1_skill")
 id = "chongfeng"
-name = "冲锋"
+name = "拔刀·冲锋"
 icon = ExtResource("2_icon")
-description = "拔刀向前快速位移，路径上的敌人受到 120% 伤害。冷却 15 秒。"
+description = "拔刀向前快速突进，路径上的敌人受到 120% 伤害，撞墙停止。冷却 15 秒。"
 cooldown = 15.0
